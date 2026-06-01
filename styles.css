@@ -1,0 +1,3126 @@
+/* ==========================================================================
+   TLAN REFORMAS BARCELONA — SYSTEM DESIGN & PREMIUM STYLING
+   ========================================================================== */
+
+/* --- Variables y Configuración del Tema --- */
+:root {
+    /* Paleta Cromática Premium */
+    --bg-dark: #031E26;           /* Verde petróleo profundo (Fondos) */
+    --bg-darker: #070A0B;         /* Negro premium (Contrasting y Footer) */
+    --primary: #052D37;           /* Verde petróleo principal (Identidad) */
+    --primary-glow: #2FB7A3;      /* Acento verde sofisticado (Luces y 3D) */
+    --white-warm: #F7F5F0;        /* Blanco cálido (Texto principal) */
+    --gray-stone: #8A999C;        /* Gris piedra (Textos secundarios) */
+    --gray-light: #E7ECEA;        /* Gris claro arquitectónico */
+    
+    /* Efectos de Línea y Grillas */
+    --border-warm: rgba(231, 236, 234, 0.1);
+    --border-glow: rgba(47, 183, 163, 0.15);
+    --grid-blueprint: linear-gradient(rgba(231, 236, 234, 0.02) 1px, transparent 1px),
+                       linear-gradient(90deg, rgba(231, 236, 234, 0.02) 1px, transparent 1px);
+    
+    /* Parámetros de Diseño */
+    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-heading: 'Outfit', sans-serif;
+    --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --transition-fast: all 0.2s ease;
+    --border-radius-sm: 4px;
+    --border-radius-md: 8px;
+    --border-radius-lg: 16px;
+    
+    /* Controladores 3D Dinámicos */
+    --rx: 60deg;
+    --ry: 0deg;
+    --rz: -45deg;
+}
+
+/* --- Resets y Estilos Generales --- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+    background-color: var(--bg-dark);
+}
+
+body {
+    font-family: var(--font-primary);
+    color: var(--white-warm);
+    background-color: var(--bg-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar Personalizado */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-darker);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 4px;
+    border: 2px solid var(--bg-darker);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-glow);
+}
+
+/* --- Accesibilidad: Enlace de Salto al Contenido --- */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 1rem;
+    z-index: 2000;
+    background-color: var(--primary-glow);
+    color: var(--bg-darker);
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--border-radius-sm);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: top 0.2s ease;
+}
+.skip-link:focus {
+    top: 1rem;
+    outline: 2px solid var(--white-warm);
+    outline-offset: 2px;
+}
+
+/* --- Accesibilidad: Foco visible por teclado --- */
+:focus-visible {
+    outline: 2px solid var(--primary-glow);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+/* Evitar doble contorno en elementos que ya marcan foco con su propio estilo */
+.skip-link:focus-visible {
+    outline-color: var(--white-warm);
+}
+
+/* Compensar el header fijo al navegar por anclas */
+section[id],
+main[id] {
+    scroll-margin-top: 90px;
+}
+
+/* Bloqueo de scroll cuando el menú móvil está abierto */
+body.nav-open {
+    overflow: hidden;
+}
+
+/* --- Clases de Utilidad --- */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+.container-sm {
+    max-width: 800px;
+}
+.section-padding {
+    padding: 6rem 0;
+}
+.bg-alt {
+    background-color: var(--bg-darker);
+}
+.bg-darker {
+    background-color: #040809;
+}
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-light { color: var(--white-warm); }
+.uppercase { text-transform: uppercase; }
+.font-outfit { font-family: var(--font-heading); }
+.no-margin { margin: 0 !important; }
+.animate-pulse { animation: pulse 2s infinite; }
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 2rem; }
+.mb-2 { margin-bottom: 1.5rem; }
+.overflow-hidden { overflow: hidden; }
+
+/* Tipografía de Títulos */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--white-warm);
+    letter-spacing: -0.02em;
+}
+
+/* --- Botones Premium --- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 2rem;
+    border-radius: var(--border-radius-sm);
+    font-family: var(--font-heading);
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    border: 1px solid transparent;
+    font-size: 0.95rem;
+    letter-spacing: 0.03em;
+}
+
+.btn-primary {
+    background-color: var(--primary-glow);
+    color: var(--bg-darker);
+}
+.btn-primary:hover {
+    background-color: var(--white-warm);
+    color: var(--bg-darker);
+    box-shadow: 0 0 20px rgba(47, 183, 163, 0.4);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    border-color: var(--white-warm);
+    color: var(--white-warm);
+    background-color: transparent;
+}
+.btn-outline:hover {
+    background-color: var(--white-warm);
+    color: var(--bg-darker);
+    transform: translateY(-2px);
+}
+
+.btn-sm {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.85rem;
+}
+.btn-block {
+    display: flex;
+    width: 100%;
+}
+.justify-center {
+    justify-content: center;
+}
+.btn-icon {
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+/* --- Header Sticky --- */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    border-bottom: 1px solid var(--border-warm);
+    background-color: rgba(3, 30, 38, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: var(--transition-smooth);
+}
+
+/* Ajustes de scroll en Header */
+.header.scrolled {
+    padding: 0.5rem 0;
+    background-color: rgba(7, 10, 11, 0.95);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+.header-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: var(--transition-smooth);
+}
+.header.scrolled .header-container {
+    padding: 0.8rem 1.5rem;
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--white-warm);
+}
+.logo-img {
+    height: 38px;
+    width: auto;
+    object-fit: contain;
+    border-radius: var(--border-radius-sm);
+    border: 1px solid rgba(231, 236, 234, 0.2);
+}
+.logo-text {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--white-warm);
+}
+.logo-subtext {
+    color: var(--primary-glow);
+    font-weight: 300;
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+.nav-link {
+    text-decoration: none;
+    color: var(--gray-stone);
+    font-size: 0.9rem;
+    font-weight: 400;
+    transition: var(--transition-fast);
+    position: relative;
+    padding: 0.3rem 0;
+}
+.nav-link:hover, .nav-link.active {
+    color: var(--white-warm);
+}
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: var(--primary-glow);
+    transition: var(--transition-fast);
+}
+.nav-link:hover::after, .nav-link.active::after {
+    width: 100%;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 1100;
+}
+.nav-toggle .bar {
+    width: 25px;
+    height: 1px;
+    background-color: var(--white-warm);
+    transition: var(--transition-smooth);
+}
+
+/* --- Hero Section Inmersivo 3D --- */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 100px;
+    overflow: hidden;
+    background: radial-gradient(circle at 60% 30%, var(--primary) 0%, var(--bg-dark) 70%);
+}
+
+.hero-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.75;
+}
+
+.hero-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+    z-index: 2;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.hero-tag-wrapper {
+    display: inline-block;
+    border: 1px solid var(--border-glow);
+    background-color: rgba(5, 45, 55, 0.3);
+    padding: 0.4rem 1rem;
+    border-radius: var(--border-radius-sm);
+    margin-bottom: 1.5rem;
+}
+.hero-tag {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--primary-glow);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    color: var(--white-warm);
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--gray-stone);
+    margin-bottom: 2.5rem;
+    max-width: 580px;
+    font-weight: 300;
+}
+
+.hero-ctas {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+.hero-caption {
+    font-size: 0.75rem;
+    color: var(--gray-stone);
+    opacity: 0.8;
+}
+
+/* ── Hero Visual Wrapper ── */
+.hero-visual-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ── Panel de Cifras Clave — Hero Stats Card ── */
+.hero-stats-card {
+    width: 100%;
+    max-width: 460px;
+    background: rgba(5, 20, 26, 0.75);
+    border: 1px solid rgba(47, 183, 163, 0.18);
+    border-radius: 20px;
+    padding: 2.2rem 2rem 1.8rem;
+    box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(231, 236, 234, 0.05),
+        inset 0 0 80px rgba(47, 183, 163, 0.04);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1),
+                box-shadow 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    will-change: transform;
+}
+.hero-stats-card:hover {
+    box-shadow:
+        0 40px 75px rgba(0, 0, 0, 0.6),
+        0 0 0 1px rgba(47, 183, 163, 0.3),
+        inset 0 0 80px rgba(47, 183, 163, 0.06);
+}
+
+/* 2×2 grid de métricas */
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+}
+
+.stat-item {
+    padding: 1.5rem 1.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    position: relative;
+    transition: background 0.3s ease;
+}
+.stat-item:hover {
+    background: rgba(47, 183, 163, 0.05);
+    border-radius: 12px;
+}
+
+/* Líneas divisorias internas sutiles */
+.stat-item:nth-child(1),
+.stat-item:nth-child(2) {
+    border-bottom: 1px solid rgba(231, 236, 234, 0.07);
+}
+.stat-item:nth-child(1),
+.stat-item:nth-child(3) {
+    border-right: 1px solid rgba(231, 236, 234, 0.07);
+}
+
+/* Icono linear */
+.stat-icon {
+    color: var(--primary-glow);
+    width: 22px;
+    height: 22px;
+    margin-bottom: 0.2rem;
+    opacity: 0.85;
+}
+
+/* Número grande animado */
+.stat-number {
+    font-size: 2.6rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, var(--white-warm) 30%, var(--primary-glow) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    transition: opacity 0.4s ease;
+}
+
+/* Etiqueta descriptiva */
+.stat-label {
+    font-size: 0.73rem;
+    font-weight: 400;
+    color: var(--gray-stone);
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+/* Línea divisoria horizontal antes del footer */
+.stats-divider {
+    height: 1px;
+    background: rgba(231, 236, 234, 0.07);
+    margin: 0 0 1.2rem;
+}
+
+/* Footer con la nota de cita previa */
+.stats-footer {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.7rem;
+    color: var(--gray-stone);
+    letter-spacing: 0.06em;
+    padding: 0 0.2rem;
+}
+.stats-footer-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--primary-glow);
+    box-shadow: 0 0 8px var(--primary-glow);
+    flex-shrink: 0;
+    animation: ping-glow 2.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Breakpoints */
+@media (max-width: 1024px) {
+    .hero-stats-card { max-width: 400px; }
+    .stat-number { font-size: 2.2rem; }
+}
+@media (max-width: 767px) {
+    .hero-stats-card { max-width: 100%; padding: 1.6rem 1.2rem 1.4rem; }
+    .stat-item { padding: 1.2rem 1rem; }
+    .stat-number { font-size: 2rem; }
+    .stat-label { font-size: 0.65rem; }
+}
+
+/* --- Manifesto / Posicionamiento --- */
+.manifesto {
+    padding: 8rem 0;
+    border-top: 1px solid var(--border-warm);
+    border-bottom: 1px solid var(--border-warm);
+    background: radial-gradient(circle at 50% 50%, rgba(5, 45, 55, 0.15) 0%, transparent 80%);
+}
+.section-subtitle {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--primary-glow);
+    letter-spacing: 0.12em;
+    margin-bottom: 1rem;
+}
+.manifesto-title {
+    font-size: 2.5rem;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 2rem;
+}
+.manifesto-text {
+    font-size: 1.15rem;
+    color: var(--gray-stone);
+    font-weight: 300;
+    line-height: 1.8;
+}
+
+/* --- Pilares de Confianza --- */
+.features {
+    border-bottom: 1px solid var(--border-warm);
+}
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+.feature-card {
+    padding: 3.5rem 2rem;
+    border-right: 1px solid var(--border-warm);
+    transition: var(--transition-smooth);
+}
+.feature-card:last-child {
+    border-right: none;
+}
+.feature-card:hover {
+    background-color: rgba(5, 45, 55, 0.1);
+}
+.feature-num {
+    font-size: 0.8rem;
+    color: var(--primary-glow);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+}
+.feature-title {
+    font-size: 1.25rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+}
+.feature-desc {
+    font-size: 0.85rem;
+    color: var(--gray-stone);
+    font-weight: 300;
+}
+
+/* --- Incertidumbre vs Planificación --- */
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+}
+.section-header-sticky {
+    position: sticky;
+    top: 140px;
+}
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+}
+.section-desc {
+    color: var(--gray-stone);
+    font-size: 1rem;
+    font-weight: 300;
+    margin-bottom: 2rem;
+    line-height: 1.7;
+}
+.section-desc strong {
+    color: var(--white-warm);
+    font-weight: 500;
+}
+
+.problem-cards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+.problem-item {
+    display: flex;
+    gap: 1.5rem;
+    background-color: rgba(7, 10, 11, 0.4);
+    border: 1px solid var(--border-warm);
+    padding: 2rem;
+    border-radius: var(--border-radius-md);
+    transition: var(--transition-smooth);
+}
+.problem-item:hover {
+    border-color: var(--border-glow);
+    transform: translateY(-2px);
+}
+.problem-item-icon {
+    flex-shrink: 0;
+    color: var(--primary-glow);
+    margin-top: 0.2rem;
+}
+.problem-item-title {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    font-weight: 400;
+}
+.problem-item-text {
+    font-size: 0.88rem;
+    color: var(--gray-stone);
+    font-weight: 300;
+}
+
+/* --- Servicios Premium --- */
+.text-center.section-header-center {
+    margin-bottom: 4rem;
+}
+.max-w-sm {
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+.service-card-premium {
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border-warm);
+    padding: 2.5rem 1.8rem;
+    border-radius: var(--border-radius-md);
+    transition: var(--transition-smooth);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+.service-card-premium:hover {
+    border-color: var(--primary-glow);
+    box-shadow: 0 10px 30px rgba(5, 45, 55, 0.2);
+    transform: translateY(-4px);
+}
+.service-icon {
+    color: var(--primary-glow);
+    margin-bottom: 1.8rem;
+}
+.service-card-title {
+    font-size: 1.15rem;
+    margin-bottom: 0.8rem;
+    font-weight: 400;
+    line-height: 1.3;
+}
+.service-card-desc {
+    font-size: 0.82rem;
+    color: var(--gray-stone);
+    font-weight: 300;
+    margin-top: auto;
+}
+
+/* --- Taller de Materiales / Moodboard Fotorrealista --- */
+.moodboard-visual {
+    display: flex;
+    justify-content: center;
+}
+.vignette-container {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    height: 380px;
+    background-color: var(--bg-darker);
+    border: 1px solid var(--border-warm);
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.4);
+}
+.vignette-grid {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+.vignette-element {
+    position: absolute;
+    transition: background-image 0.5s ease;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* Paredes en Viñeta (Vínculos a fotos reales de textura) */
+.element-wall {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60%;
+    border-bottom: none; /* Sin líneas vectoriales fijas */
+    z-index: 1;
+}
+/* Sombreado de contacto (Ambient Occlusion) realista en la unión pared-suelo */
+.element-wall::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 18px;
+    background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.45));
+    pointer-events: none;
+    z-index: 2;
+}
+.vignette-shadow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.4) 100%);
+    pointer-events: none;
+    z-index: 2;
+}
+.active-wall-warm {
+    background-image: url('img/wall_warm.png');
+}
+.active-wall-petroleum {
+    background-image: url('img/wall_petroleum.png');
+}
+.active-wall-cement {
+    background-image: url('img/wall_cement.png');
+}
+.active-wall-walnut {
+    background-image: url('img/counter_walnut.png');
+}
+.active-wall-concrete {
+    background-image: url('img/counter_concrete.png');
+}
+.active-wall-travertino {
+    background-image: url('img/wall_travertino.png');
+}
+
+/* Encimera e Isla en Viñeta (Vínculos a fotos reales de textura) */
+.element-counter {
+    position: absolute;
+    bottom: 16%;
+    left: 15%;
+    width: 70%;
+    height: 100px;
+    z-index: 10;
+    border-radius: var(--border-radius-sm);
+    border: none; /* Sin borde vectorial artificial */
+    box-shadow: 
+        0 25px 50px rgba(0, 0, 0, 0.65), /* Sombra física proyectada en el suelo */
+        inset 0 1px 1px rgba(255, 255, 255, 0.15); /* Sutil brillo superior de la encimera */
+    overflow: hidden;
+}
+/* Cara frontal del mueble de la isla (extendiéndose en el bloque inferior) */
+.element-counter::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 72%; /* El frontal del mueble */
+    background: inherit; /* Hereda textura de la encimera automáticamente */
+    filter: brightness(0.65) contrast(1.1); /* Sombreado realista de cara vertical */
+    border-top: 1px solid rgba(0, 0, 0, 0.15); /* Junta de sombra natural */
+    box-shadow: inset 0 6px 8px -4px rgba(0, 0, 0, 0.45); /* Sombra física arrojada por la encimera */
+}
+.active-counter-calacatta {
+    background-image: url('img/counter_calacatta.png');
+}
+.active-counter-concrete {
+    background-image: url('img/counter_concrete.png');
+}
+.active-counter-walnut {
+    background-image: url('img/counter_walnut.png');
+}
+.active-counter-clay {
+    background-image: url('img/wall_cement.png');
+}
+.active-counter-dark {
+    background-image: url('img/floor_dark.png');
+}
+.active-counter-marquina {
+    background-image: url('img/counter_marquina.png');
+}
+
+/* Suelo/Pavimento en Viñeta (Vínculos a fotos reales de textura) */
+.element-floor {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40%;
+    border-top: none; /* Sin bordes vectoriales artificiales */
+    z-index: 1;
+}
+/* Sombreado superior de contacto (Ambient Occlusion) para dar profundidad del suelo */
+.element-floor::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 15px;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), transparent);
+    pointer-events: none;
+    z-index: 2;
+}
+.active-floor-parquet {
+    background-image: url('img/floor_oak.png');
+}
+.active-floor-terrazzo {
+    background-image: url('img/floor_terrazzo.png');
+}
+.active-floor-dark {
+    background-image: url('img/floor_dark.png');
+}
+.active-floor-calacatta {
+    background-image: url('img/counter_calacatta.png');
+}
+.active-floor-concrete {
+    background-image: url('img/counter_concrete.png');
+}
+.active-floor-arena {
+    background-image: url('img/floor_arena.png');
+}
+
+/* Etiquetas e Indicadores */
+.vignette-labels {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 30;
+}
+.vignette-indicator {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background-color: rgba(7, 10, 11, 0.85);
+    border: 1px solid var(--border-warm);
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--border-radius-sm);
+    font-size: 0.65rem;
+    color: var(--white-warm);
+    letter-spacing: 0.08em;
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+.ind-wall { top: 25%; left: 15%; }
+.ind-counter { top: 50%; right: 18%; }
+.ind-floor { bottom: 20%; left: 35%; }
+.ind-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--primary-glow);
+    border-radius: 50%;
+    box-shadow: 0 0 6px var(--primary-glow);
+}
+
+/* Menú de Controles del Moodboard */
+.material-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+.material-group-title {
+    font-size: 0.72rem;
+    color: var(--gray-stone);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.6rem;
+}
+.material-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+.material-opt {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background-color: rgba(7, 10, 11, 0.4);
+    border: 1px solid var(--border-warm);
+    padding: 0.6rem 1.2rem;
+    border-radius: var(--border-radius-sm);
+    color: var(--gray-stone);
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-family: var(--font-primary);
+    transition: var(--transition-fast);
+}
+.material-opt:hover {
+    border-color: var(--border-glow);
+    color: var(--white-warm);
+}
+.material-opt.active {
+    border-color: var(--primary-glow);
+    background-color: var(--primary);
+    color: var(--white-warm);
+    box-shadow: 0 0 10px rgba(47, 183, 163, 0.1);
+}
+.opt-color {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* Ficha Técnica de Materiales */
+.material-spec-card {
+    background-color: rgba(5, 45, 55, 0.12);
+    border: 1px solid var(--border-glow);
+    padding: 1.5rem;
+    border-radius: var(--border-radius-md);
+    margin-top: 2rem;
+}
+.spec-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+.spec-bullet {
+    width: 6px;
+    height: 6px;
+    background-color: var(--primary-glow);
+    border-radius: 50%;
+    box-shadow: 0 0 6px var(--primary-glow);
+}
+.spec-title {
+    font-size: 0.95rem;
+    color: var(--white-warm);
+}
+.spec-desc {
+    font-size: 0.8rem;
+    color: var(--gray-stone);
+    font-weight: 300;
+    line-height: 1.6;
+}
+
+/* --- Método TLAN --- */
+.timeline-wrapper {
+    position: relative;
+    margin: 4rem auto;
+}
+.timeline-progress {
+    position: absolute;
+    top: 40px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: var(--border-warm);
+    z-index: 1;
+}
+.timeline-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 1.2rem;
+    z-index: 2;
+}
+.timeline-step {
+    text-align: left;
+}
+.step-num {
+    width: 32px;
+    height: 32px;
+    line-height: 30px;
+    text-align: center;
+    border: 1px solid var(--border-warm);
+    background-color: var(--bg-dark);
+    border-radius: 50%;
+    color: var(--primary-glow);
+    font-size: 0.8rem;
+    margin-bottom: 2rem;
+    transition: var(--transition-smooth);
+}
+.timeline-step:hover .step-num {
+    border-color: var(--primary-glow);
+    box-shadow: 0 0 10px var(--primary-glow);
+    color: var(--white-warm);
+}
+.step-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+.step-desc {
+    font-size: 0.72rem;
+    color: var(--gray-stone);
+    font-weight: 300;
+    line-height: 1.5;
+}
+
+/* Módulo abstracto elegante */
+.conceptual-module {
+    margin-top: 5rem;
+    border: 1px solid var(--border-warm);
+    border-radius: var(--border-radius-lg);
+    padding: 3rem;
+    background: radial-gradient(circle, rgba(5, 45, 55, 0.2) 0%, transparent 100%);
+}
+.conceptual-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 900px;
+    margin: 0 auto;
+}
+.concept-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+.concept-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    color: var(--gray-stone);
+}
+.concept-item.active .concept-label {
+    color: var(--primary-glow);
+    font-weight: 600;
+}
+.concept-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--gray-stone);
+    border-radius: 50%;
+}
+.concept-dot-glow {
+    width: 12px;
+    height: 12px;
+    background-color: var(--primary-glow);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--primary-glow);
+    border: 2px solid var(--white-warm);
+}
+.concept-line {
+    flex-grow: 1;
+    height: 1px;
+    background-color: var(--border-warm);
+    margin: 1.2rem 1rem 0 1rem;
+}
+
+/* --- Sección Especial 3D / Realidad Virtual --- */
+.align-center {
+    align-items: center;
+}
+.immersive-bullets {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+.bullet-item {
+    border-left: 2px solid var(--primary);
+    padding-left: 1.2rem;
+    transition: var(--transition-smooth);
+}
+.bullet-item:hover {
+    border-color: var(--primary-glow);
+}
+.bullet-title {
+    font-size: 1.05rem;
+    margin-bottom: 0.3rem;
+    font-weight: 400;
+}
+.bullet-text {
+    font-size: 0.8rem;
+    color: var(--gray-stone);
+    font-weight: 300;
+}
+
+/* Visor Interactivo 3D NATIVO */
+.immersive-interactive-3d {
+    position: relative;
+    width: 100%;
+    height: 560px;   /* +40px al quitar la barra de pestañas */
+    background-color: var(--bg-darker);
+    border: 1px solid var(--border-warm);
+    border-radius: var(--border-radius-lg);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+}
+/* Modo visor único sin pestañas */
+.immersive-interactive-3d.vr-only {
+    height: 560px;
+}
+
+/* Selector de habitaciones en la maqueta */
+.maqueta-room-selector {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.8rem 1rem 0 1rem;
+    background-color: rgba(7, 10, 11, 0.1);
+    z-index: 15;
+}
+.room-btn {
+    background-color: rgba(7, 10, 11, 0.5);
+    border: 1px solid var(--border-warm);
+    border-radius: 20px;
+    padding: 0.4rem 1.2rem;
+    color: var(--gray-stone);
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    letter-spacing: 0.03em;
+}
+.room-btn:hover {
+    border-color: var(--border-glow);
+    color: var(--white-warm);
+}
+.room-btn.active {
+    background-color: var(--primary);
+    border-color: var(--primary-glow);
+    color: var(--white-warm);
+    box-shadow: 0 0 10px rgba(47, 183, 163, 0.2);
+}
+
+/* Estados de foco/habitación en la maqueta 3D */
+.house-model-3d.focus-salon .bed-headboard,
+.house-model-3d.focus-salon .bed-base,
+.house-model-3d.focus-salon .bed-mattress,
+.house-model-3d.focus-salon .bed-pillow,
+.house-model-3d.focus-salon .bed-blanket,
+.house-model-3d.focus-salon .bed-nightstand,
+.house-model-3d.focus-salon .bed-lamp,
+.house-model-3d.focus-salon .deck-chair,
+.house-model-3d.focus-salon .deck-table,
+.house-model-3d.focus-salon .house-glass-wall,
+.house-model-3d.focus-salon .label-dormitorio,
+.house-model-3d.focus-salon .label-terraza {
+    opacity: 0.12 !important;
+}
+.house-model-3d.focus-salon .kitchen-island,
+.house-model-3d.focus-salon .dining-table,
+.house-model-3d.focus-salon .dining-chair,
+.house-model-3d.focus-salon .sofa-base,
+.house-model-3d.focus-salon .sofa-back-1,
+.house-model-3d.focus-salon .sofa-back-2,
+.house-model-3d.focus-salon .label-salon {
+    box-shadow: 0 0 25px var(--primary-glow), inset 0 0 15px rgba(255,255,255,0.4);
+    border-color: #ffffff;
+}
+
+.house-model-3d.focus-dormitorio .kitchen-island,
+.house-model-3d.focus-dormitorio .dining-table,
+.house-model-3d.focus-dormitorio .dining-chair,
+.house-model-3d.focus-dormitorio .sofa-base,
+.house-model-3d.focus-dormitorio .sofa-back-1,
+.house-model-3d.focus-dormitorio .sofa-back-2,
+.house-model-3d.focus-dormitorio .deck-chair,
+.house-model-3d.focus-dormitorio .deck-table,
+.house-model-3d.focus-dormitorio .house-glass-wall,
+.house-model-3d.focus-dormitorio .label-salon,
+.house-model-3d.focus-dormitorio .label-terraza {
+    opacity: 0.12 !important;
+}
+.house-model-3d.focus-dormitorio .bed-headboard,
+.house-model-3d.focus-dormitorio .bed-base,
+.house-model-3d.focus-dormitorio .bed-mattress,
+.house-model-3d.focus-dormitorio .bed-pillow,
+.house-model-3d.focus-dormitorio .bed-blanket,
+.house-model-3d.focus-dormitorio .bed-nightstand,
+.house-model-3d.focus-dormitorio .bed-lamp,
+.house-model-3d.focus-dormitorio .label-dormitorio {
+    box-shadow: 0 0 25px var(--primary-glow), inset 0 0 15px rgba(255,255,255,0.4);
+    border-color: #ffffff;
+}
+
+.house-model-3d.focus-terraza .kitchen-island,
+.house-model-3d.focus-terraza .dining-table,
+.house-model-3d.focus-terraza .dining-chair,
+.house-model-3d.focus-terraza .sofa-base,
+.house-model-3d.focus-terraza .sofa-back-1,
+.house-model-3d.focus-terraza .sofa-back-2,
+.house-model-3d.focus-terraza .bed-headboard,
+.house-model-3d.focus-terraza .bed-base,
+.house-model-3d.focus-terraza .bed-mattress,
+.house-model-3d.focus-terraza .bed-pillow,
+.house-model-3d.focus-terraza .bed-blanket,
+.house-model-3d.focus-terraza .bed-nightstand,
+.house-model-3d.focus-terraza .bed-lamp,
+.house-model-3d.focus-terraza .label-salon,
+.house-model-3d.focus-terraza .label-dormitorio {
+    opacity: 0.12 !important;
+}
+.house-model-3d.focus-terraza .deck-chair,
+.house-model-3d.focus-terraza .deck-table,
+.house-model-3d.focus-terraza .house-glass-wall,
+.house-model-3d.focus-terraza .label-terraza {
+    box-shadow: 0 0 25px var(--primary-glow), inset 0 0 15px rgba(255,255,255,0.4);
+    border-color: #ffffff;
+}
+
+.interactive-3d-instruction {
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: var(--gray-stone);
+    font-size: 0.75rem;
+    z-index: 10;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+.interactive-3d-instruction.faded {
+    opacity: 0;
+}
+.instruction-icon {
+    color: var(--primary-glow);
+}
+
+/* Viewport 3D en rejilla */
+.viewport-3d-box {
+    position: relative;
+    flex-grow: 1;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    /* Perspectiva real: la maqueta deja de ser isométrica plana y gana profundidad */
+    perspective: 1500px;
+    perspective-origin: 50% 42%;
+}
+.viewport-3d-box:active {
+    cursor: grabbing;
+}
+/* Luz cenital ambiental sobre la maqueta */
+.viewport-3d-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 55% at 50% 20%, rgba(47, 183, 163, 0.16) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 1;
+}
+/* Viñeta cinematográfica para dar foco y profundidad */
+.viewport-3d-box::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 85% 80% at 50% 48%, transparent 52%, rgba(2, 6, 8, 0.55) 100%);
+    pointer-events: none;
+    z-index: 6;
+}
+
+.architectural-grid-3d {
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border: 1px solid rgba(231, 236, 234, 0.03);
+    background-image: var(--grid-blueprint);
+    background-size: 20px 20px;
+    transform: rotateX(60deg) rotateZ(-45deg);
+    box-shadow: 0 0 30px rgba(47, 183, 163, 0.02);
+    pointer-events: none;
+}
+
+/* --- HUD técnico 2D de la maqueta (escala + superficie) --- */
+.maqueta-hud {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 8;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    pointer-events: none;
+    font-family: var(--font-heading);
+}
+.hud-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    background: rgba(7, 10, 11, 0.6);
+    border: 1px solid var(--border-warm);
+    border-left: 2px solid var(--primary-glow);
+    padding: 5px 10px;
+    border-radius: var(--border-radius-sm);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+.hud-key {
+    font-size: 0.55rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray-stone);
+}
+.hud-val {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--white-warm);
+    transition: opacity 0.25s ease;
+}
+.hud-zoom-hint {
+    font-size: 0.55rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray-stone);
+    opacity: 0.65;
+    padding-left: 2px;
+    transition: opacity 0.4s ease;
+}
+.hud-zoom-hint.faded { opacity: 0; }
+
+/* --- Cotas técnicas sobre el plano (coplanares al suelo) --- */
+.dim-group {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transform-style: preserve-3d;
+}
+.dim-line {
+    position: absolute;
+    background: var(--primary-glow);
+    box-shadow: 0 0 6px rgba(47, 183, 163, 0.5);
+    opacity: 0.85;
+}
+/* Cota inferior (eje X) y cota lateral (eje Y), elevadas levemente sobre el suelo */
+.dim-x {
+    left: 6px;
+    bottom: -16px;
+    width: 188px;
+    height: 1.5px;
+    transform: translateZ(2px);
+}
+.dim-y {
+    top: 6px;
+    left: -16px;
+    width: 1.5px;
+    height: 188px;
+    transform: translateZ(2px);
+}
+/* Topes en los extremos de cada cota */
+.dim-line::before,
+.dim-line::after {
+    content: '';
+    position: absolute;
+    background: var(--primary-glow);
+}
+.dim-x::before, .dim-x::after { top: -3px; width: 1.5px; height: 7px; }
+.dim-x::before { left: 0; }
+.dim-x::after { right: 0; }
+.dim-y::before, .dim-y::after { left: -3px; width: 7px; height: 1.5px; }
+.dim-y::before { top: 0; }
+.dim-y::after { bottom: 0; }
+/* Etiqueta de medida, reorientada para leerse en horizontal sobre el plano isométrico */
+.dim-label {
+    position: absolute;
+    font-family: var(--font-heading);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--primary-glow);
+    background: rgba(7, 10, 11, 0.78);
+    padding: 1px 5px;
+    border-radius: 3px;
+    white-space: nowrap;
+}
+.dim-x .dim-label { left: 50%; top: 4px; transform: translateX(-50%) rotateZ(45deg); }
+.dim-y .dim-label { top: 50%; left: 4px; transform: translateY(-50%) rotateZ(45deg); }
+/* Las cotas desaparecen en modo despiece para no estorbar */
+.dim-group { transition: opacity 0.6s ease; }
+.house-model-3d.exploded .dim-group { opacity: 0; }
+
+/* El Modelo 3D de la Casa */
+.house-model-3d {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    transform-style: preserve-3d;
+    transform: scale(var(--zoom, 1)) rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz));
+    transition: transform 0.15s ease-out;
+    pointer-events: none;
+}
+
+/* Transiciones Suaves para el despiece tridimensional (CAD View Exploded) */
+.house-model-3d * {
+    transition: transform 1.2s cubic-bezier(0.25, 0.8, 0.25, 1), 
+                background-color 1.2s, 
+                box-shadow 1.2s, 
+                opacity 1.2s, 
+                border-color 1.2s;
+}
+
+/* Suelo del plano — parquet de roble real (vista maqueta física) */
+.house-floor {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background-image:
+        linear-gradient(135deg, rgba(255, 248, 235, 0.22) 0%, transparent 38%, rgba(0, 0, 0, 0.32) 100%),
+        url('img/floor_oak.png');
+    background-size: cover;
+    background-position: center;
+    border: 1px solid rgba(0, 0, 0, 0.35);
+    opacity: 1;
+    transform-style: preserve-3d;
+    box-shadow:
+        0 0 25px rgba(0, 0, 0, 0.35),
+        inset 0 0 40px rgba(0, 0, 0, 0.35);
+}
+/* En modo despiece (CAD) el suelo vuelve al plano técnico de líneas verdes */
+.house-model-3d.exploded .house-floor {
+    background-image:
+        radial-gradient(circle, rgba(47, 183, 163, 0.28) 0%, rgba(3, 30, 38, 0.95) 100%),
+        repeating-linear-gradient(45deg, rgba(231, 236, 234, 0.05) 0, rgba(231, 236, 234, 0.05) 10px, transparent 10px, transparent 20px) !important;
+    border-color: rgba(47, 183, 163, 0.65);
+}
+/* Sombra de contacto proyectada bajo la maqueta para anclarla al espacio */
+.house-floor::before {
+    content: '';
+    position: absolute;
+    inset: -55px;
+    background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.28) 45%, transparent 72%);
+    transform: translateZ(-24px);
+    z-index: -2;
+    pointer-events: none;
+    filter: blur(7px);
+}
+/* Sombras de contacto de los muebles, "horneadas" sobre el plano del suelo.
+   Al pintarse en el propio suelo, quedan ancladas y giran con la maqueta. */
+.house-floor::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateZ(0.6px);
+    pointer-events: none;
+    filter: blur(3px);
+    background-repeat: no-repeat;
+    background-image:
+        radial-gradient(ellipse 13% 34% at 68% 38%, rgba(0,0,0,0.45), transparent 70%),  /* isla cocina */
+        radial-gradient(ellipse 17% 17% at 25% 31%, rgba(0,0,0,0.40), transparent 70%),  /* mesa comedor */
+        radial-gradient(ellipse 16% 16% at 47% 52%, rgba(0,0,0,0.42), transparent 70%),  /* sofá */
+        radial-gradient(ellipse 13% 19% at 30% 71%, rgba(0,0,0,0.42), transparent 70%),  /* cama */
+        radial-gradient(ellipse 14% 13% at 67% 69%, rgba(0,0,0,0.38), transparent 70%);  /* terraza */
+}
+/* En modo despiece (CAD) las sombras horneadas no aplican */
+.house-model-3d.exploded .house-floor::after {
+    opacity: 0;
+}
+
+/* Paredes 3D — acabado mate claro tipo render (vista maqueta física) */
+.house-wall {
+    position: absolute;
+    background: linear-gradient(135deg, #f3efe7 0%, #d9d2c6 100%);
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    transform-style: preserve-3d;
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.12);
+}
+
+.wall-left {
+    width: 200px;
+    height: 40px; /* Altura de la pared */
+    transform: rotateX(-90deg) translate3d(0, -20px, 180px);
+    /* Pared en sombra: algo más oscura para dar volumen */
+    background: linear-gradient(to top, #cdc6b8 0%, #ece6da 100%);
+}
+
+.wall-back {
+    width: 40px;
+    height: 200px;
+    transform: rotateY(-90deg) translate3d(-20px, 0, 0);
+    /* Pared iluminada: tono más claro y cálido */
+    background: linear-gradient(to right, #f5f1e9 0%, #ddd6ca 100%);
+}
+
+.wall-partition {
+    width: 100px;
+    height: 40px;
+    transform: rotateX(-90deg) translate3d(50px, -20px, 80px);
+    /* Tabique interior en verde petróleo (acento de marca TLAN) */
+    background: linear-gradient(to top, #06343f 0%, #0a4b59 100%);
+    border-color: rgba(0, 0, 0, 0.2);
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Bloques de Muebles */
+.house-furniture {
+    position: absolute;
+    background-color: var(--white-warm);
+    border: 1px solid rgba(231, 236, 234, 0.2);
+    transform-style: preserve-3d;
+}
+.kitchen-island {
+    width: 30px;
+    height: 70px;
+    transform: translate3d(120px, 40px, 5px);
+    background-image: url('img/counter_calacatta.png');
+    background-size: cover;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 
+        0 8px 16px rgba(0,0,0,0.5),
+        inset 0 0 15px rgba(255, 255, 255, 0.2);
+}
+.dining-table {
+    width: 40px;
+    height: 40px;
+    transform: translate3d(30px, 40px, 5px);
+    background-image: url('img/counter_walnut.png');
+    background-size: cover;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 
+        0 8px 16px rgba(0,0,0,0.5),
+        inset 0 0 10px rgba(0,0,0,0.3);
+}
+/* --- NUEVOS COMPONENTES 3D ULTRA DETALLADOS --- */
+.bed-headboard, .bed-base, .bed-mattress, .bed-pillow, .bed-blanket, .bed-nightstand, .bed-lamp,
+.dining-chair, .sofa-base, .sofa-back-1, .sofa-back-2,
+.deck-chair, .deck-table, .kitchen-sink, .kitchen-faucet {
+    position: absolute;
+    transform-style: preserve-3d;
+}
+
+/* Dormitorio Principal de Súper Lujo */
+.bed-headboard {
+    width: 32px;
+    height: 16px;
+    left: 45px;
+    top: 120px;
+    background-image: url('img/counter_walnut.png');
+    background-size: cover;
+    border-radius: 2px 2px 0 0;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.6);
+    transform: translate3d(0, 0, 0px) rotateX(-90deg);
+    transform-origin: bottom;
+    z-index: 10;
+}
+.bed-base {
+    width: 30px;
+    height: 42px;
+    left: 46px;
+    top: 121px;
+    background-color: #2c3e50;
+    border-radius: 2px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5), inset 0 0 5px rgba(0,0,0,0.3);
+    transform: translate3d(0, 0, 1px);
+}
+.bed-mattress {
+    width: 28px;
+    height: 38px;
+    left: 47px;
+    top: 123px;
+    background-color: #fcfbfa;
+    border-radius: 1px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3), inset 0 0 4px rgba(0,0,0,0.15);
+    border: 1px solid rgba(0,0,0,0.05);
+    transform: translate3d(0, 0, 4px);
+}
+.bed-pillow {
+    width: 11px;
+    height: 7px;
+    background-color: #ffffff;
+    border-radius: 2px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.25), inset 0 -1px 3px rgba(0,0,0,0.1);
+    border: 0.5px solid rgba(0,0,0,0.03);
+}
+.bed-pillow.pillow-l {
+    left: 49px;
+    top: 125px;
+    transform: translate3d(0, 0, 7px);
+}
+.bed-pillow.pillow-r {
+    left: 62px;
+    top: 125px;
+    transform: translate3d(0, 0, 7px);
+}
+.bed-blanket {
+    width: 28px;
+    height: 23px;
+    left: 47px;
+    top: 138px;
+    background-image: url('img/wall_petroleum.png');
+    background-size: cover;
+    border-radius: 0 0 1px 1px;
+    box-shadow: 0 1.5px 3px rgba(0,0,0,0.35), inset 0 0 8px rgba(0,0,0,0.35);
+    transform: translate3d(0, 0, 5px);
+}
+.bed-nightstand {
+    width: 10px;
+    height: 10px;
+    left: 32px;
+    top: 121px;
+    background-image: url('img/counter_walnut.png');
+    background-size: cover;
+    border-radius: 1px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.5), inset 0 0 3px rgba(0,0,0,0.4);
+    transform: translate3d(0, 0, 1px);
+}
+.bed-lamp {
+    width: 4px;
+    height: 4px;
+    left: 35px;
+    top: 124px;
+    background-color: #ffeaa7;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #ffb347, 0 0 3px #ffb347;
+    border: 0.5px solid #ffffff;
+    transform: translate3d(0, 0, 9px);
+}
+
+/* Salón / Sofá de Diseño L-Shape */
+.sofa-base {
+    width: 34px;
+    height: 34px;
+    left: 76px;
+    top: 86px;
+    background-color: #eae6df;
+    border-radius: 2px;
+    border: 1.5px solid rgba(255,255,255,0.4);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.5), inset 0 0 6px rgba(0,0,0,0.15);
+    transform: translate3d(0, 0, 2px);
+}
+.sofa-back-1 {
+    width: 34px;
+    height: 10px;
+    left: 76px;
+    top: 86px;
+    background-color: #dcd7ce;
+    border: 1px solid rgba(255,255,255,0.3);
+    box-shadow: inset 0 0 4px rgba(0,0,0,0.25);
+    transform: translate3d(0, 0, 2px) rotateX(-90deg);
+    transform-origin: top;
+}
+.sofa-back-2 {
+    width: 10px;
+    height: 34px;
+    left: 110px;
+    top: 86px;
+    background-color: #dcd7ce;
+    border: 1px solid rgba(255,255,255,0.3);
+    box-shadow: inset 0 0 4px rgba(0,0,0,0.25);
+    transform: translate3d(0, 0, 2px) rotateY(90deg);
+    transform-origin: left;
+}
+
+/* Comedor / Sillas de Diseño */
+.dining-chair {
+    width: 8px;
+    height: 8px;
+    background-color: #f7f5f0;
+    border-radius: 1px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.4), inset 0 0 2px rgba(0,0,0,0.1);
+    border: 1.5px solid #5d4037;
+}
+.dining-chair::after {
+    content: '';
+    position: absolute;
+    background-color: #5d4037;
+    box-shadow: inset 0 0 2px rgba(0,0,0,0.5);
+}
+.dining-chair.chair-1 {
+    left: 8px;
+    top: 53px;
+    transform: translate3d(0, 0, 2px);
+}
+.dining-chair.chair-1::after {
+    width: 2px;
+    height: 10px;
+    left: 0;
+    top: 0;
+    transform: rotateY(-90deg);
+    transform-origin: left;
+}
+.dining-chair.chair-2 {
+    left: 59px;
+    top: 53px;
+    transform: translate3d(0, 0, 2px);
+}
+.dining-chair.chair-2::after {
+    width: 2px;
+    height: 10px;
+    right: 0;
+    top: 0;
+    transform: rotateY(90deg);
+    transform-origin: right;
+}
+.dining-chair.chair-3 {
+    left: 33px;
+    top: 28px;
+    transform: translate3d(0, 0, 2px);
+}
+.dining-chair.chair-3::after {
+    width: 8px;
+    height: 10px;
+    left: 0;
+    top: 0;
+    transform: rotateX(-90deg);
+    transform-origin: top;
+}
+.dining-chair.chair-4 {
+    left: 33px;
+    top: 79px;
+    transform: translate3d(0, 0, 2px);
+}
+.dining-chair.chair-4::after {
+    width: 8px;
+    height: 10px;
+    left: 0;
+    bottom: 0;
+    transform: rotateX(90deg);
+    transform-origin: bottom;
+}
+
+/* Terraza / Tumbonas y Mesa de Teka */
+.deck-chair {
+    width: 12px;
+    height: 18px;
+    background-color: #a0522d;
+    border-radius: 2px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.5), inset 0 0 4px rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+.deck-chair::after {
+    content: '';
+    position: absolute;
+    left: 1px;
+    top: 2px;
+    width: 10px;
+    height: 14px;
+    background-color: #fcfbfa;
+    border-radius: 1px;
+    box-shadow: inset 0 0 3px rgba(0,0,0,0.15);
+}
+.deck-chair.chair-a {
+    left: 118px;
+    top: 150px;
+    transform: translate3d(0, 0, 2px);
+}
+.deck-chair.chair-b {
+    left: 136px;
+    top: 150px;
+    transform: translate3d(0, 0, 2px);
+}
+.deck-table {
+    width: 14px;
+    height: 14px;
+    left: 127px;
+    top: 130px;
+    background-image: url('img/counter_calacatta.png');
+    background-size: cover;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.5), inset 0 0 3px rgba(255,255,255,0.5);
+    border: 1px solid rgba(255,255,255,0.2);
+    transform: translate3d(0, 0, 3px);
+}
+
+/* Cocina / Fregadero y Grifo */
+.kitchen-sink {
+    width: 12px;
+    height: 16px;
+    left: 9px;
+    top: 12px;
+    background-color: #1e272c;
+    border: 1px solid rgba(255,255,255,0.15);
+    box-shadow: inset 0 3px 6px rgba(0,0,0,0.8);
+    border-radius: 2px;
+    z-index: 2;
+}
+.kitchen-faucet {
+    width: 2px;
+    height: 4px;
+    left: 14px;
+    top: 8px;
+    background-color: #d1d5db;
+    border-radius: 1px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    z-index: 3;
+}
+.kitchen-faucet::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 6px;
+    left: 0;
+    top: 0;
+    background-color: #e5e7eb;
+    transform: rotateX(-90deg);
+    transform-origin: bottom;
+}
+
+/* Paredes de cristal */
+.house-glass-wall {
+    position: absolute;
+    width: 120px;
+    height: 40px;
+    transform: rotateX(-90deg) translate3d(80px, -20px, 198px);
+    background-color: rgba(47, 183, 163, 0.2);
+    border: 1px solid rgba(47, 183, 163, 0.7);
+    backdrop-filter: blur(2px);
+    box-shadow: inset 0 0 12px rgba(47, 183, 163, 0.35);
+}
+
+/* Etiquetas 3D Holográficas Flotantes */
+.house-label {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.95);
+    font-family: var(--font-heading);
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background-color: rgba(7, 10, 11, 0.85);
+    border: 1px solid var(--primary-glow);
+    padding: 3px 8px;
+    border-radius: 20px;
+    pointer-events: none;
+    box-shadow: 0 4px 12px rgba(47, 183, 163, 0.35);
+    transform-style: preserve-3d;
+    z-index: 100;
+}
+.label-salon {
+    transform: translate3d(70px, 60px, 35px) rotateX(-60deg) rotateY(0deg) rotateZ(45deg);
+}
+.label-dormitorio {
+    transform: translate3d(20px, 140px, 35px) rotateX(-60deg) rotateY(0deg) rotateZ(45deg);
+}
+.label-terraza {
+    transform: translate3d(105px, 175px, 20px) rotateX(-60deg) rotateY(0deg) rotateZ(45deg);
+}
+
+/* --- CONFIGURACIÓN DE VISTA EXPLOTADA 3D (DESPIECE CAD) --- */
+.house-model-3d.exploded .house-floor {
+    transform: translate3d(0, 0, -45px);
+    background-color: rgba(5, 45, 55, 0.35);
+    box-shadow: 0 0 30px rgba(47, 183, 163, 0.5), inset 0 0 20px rgba(47, 183, 163, 0.3);
+}
+.house-model-3d.exploded .wall-left {
+    transform: rotateX(-90deg) translate3d(0, -20px, 240px);
+    background: linear-gradient(to top, rgba(47, 183, 163, 0.8), rgba(3, 30, 38, 0.5));
+    box-shadow: 0 0 25px rgba(47, 183, 163, 0.5);
+    border-color: #ffffff;
+}
+.house-model-3d.exploded .wall-back {
+    transform: rotateY(-90deg) translate3d(-20px, 0, -60px);
+    background: linear-gradient(to right, rgba(47, 183, 163, 0.8), rgba(3, 30, 38, 0.5));
+    box-shadow: 0 0 25px rgba(47, 183, 163, 0.5);
+    border-color: #ffffff;
+}
+.house-model-3d.exploded .wall-partition {
+    transform: rotateX(-90deg) translate3d(50px, -20px, 130px);
+    background-color: rgba(47, 183, 163, 0.4);
+    box-shadow: 0 0 15px rgba(47, 183, 163, 0.3);
+}
+.house-model-3d.exploded .kitchen-island {
+    transform: translate3d(130px, 35px, 45px);
+    box-shadow: 0 15px 30px rgba(47, 183, 163, 0.4);
+}
+.house-model-3d.exploded .dining-table {
+    transform: translate3d(20px, 40px, 35px);
+    box-shadow: 0 12px 24px rgba(47, 183, 163, 0.3);
+}
+/* Sillas de Comedor Explotadas */
+.house-model-3d.exploded .chair-1 {
+    transform: translate3d(-10px, 0, 30px);
+}
+.house-model-3d.exploded .chair-2 {
+    transform: translate3d(10px, 0, 30px);
+}
+.house-model-3d.exploded .chair-3 {
+    transform: translate3d(0, -10px, 30px);
+}
+.house-model-3d.exploded .chair-4 {
+    transform: translate3d(0, 10px, 30px);
+}
+
+/* Sofá de Salón Explotado */
+.house-model-3d.exploded .sofa-base {
+    transform: translate3d(0, 0, 35px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.4);
+}
+.house-model-3d.exploded .sofa-back-1 {
+    transform: translate3d(0, -6px, 45px) rotateX(-90deg);
+}
+.house-model-3d.exploded .sofa-back-2 {
+    transform: translate3d(6px, 0, 45px) rotateY(90deg);
+}
+
+/* Dormitorio Principal Explotado */
+.house-model-3d.exploded .bed-headboard {
+    transform: translate3d(0, -8px, 40px) rotateX(-90deg);
+}
+.house-model-3d.exploded .bed-base {
+    transform: translate3d(0, 0, 32px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.4);
+}
+.house-model-3d.exploded .bed-mattress {
+    transform: translate3d(0, 0, 46px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+}
+.house-model-3d.exploded .pillow-l {
+    transform: translate3d(0, -4px, 58px);
+}
+.house-model-3d.exploded .pillow-r {
+    transform: translate3d(0, -4px, 58px);
+}
+.house-model-3d.exploded .bed-blanket {
+    transform: translate3d(0, 4px, 52px);
+}
+.house-model-3d.exploded .bed-nightstand {
+    transform: translate3d(-6px, -4px, 28px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+}
+.house-model-3d.exploded .bed-lamp {
+    transform: translate3d(-6px, -4px, 46px);
+    box-shadow: 0 0 15px #ffb347;
+}
+
+/* Terraza Explotada */
+.house-model-3d.exploded .chair-a {
+    transform: translate3d(-6px, 8px, 30px);
+}
+.house-model-3d.exploded .chair-b {
+    transform: translate3d(6px, 8px, 30px);
+}
+.house-model-3d.exploded .deck-table {
+    transform: translate3d(0, -8px, 35px);
+}
+.house-model-3d.exploded .house-glass-wall {
+    transform: rotateX(-90deg) translate3d(80px, -20px, 260px);
+    opacity: 0.12;
+    background-color: rgba(47, 183, 163, 0.05);
+    box-shadow: none;
+}
+.house-model-3d.exploded .label-salon {
+    transform: translate3d(70px, 60px, 85px) rotateX(-60deg) rotateY(0deg) rotateZ(45deg);
+}
+.house-model-3d.exploded .label-dormitorio {
+    transform: translate3d(20px, 140px, 85px) rotateX(-60deg) rotateY(0deg) rotateZ(45deg);
+}
+.house-model-3d.exploded .label-terraza {
+    transform: translate3d(105px, 175px, 60px) rotateX(-60deg) rotateY(0deg) rotateZ(45deg);
+}
+
+/* Botón de Desensamblar / Explode */
+.btn-explode {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: rgba(5, 45, 55, 0.35);
+    border: 1px solid var(--border-glow);
+    padding: 0.55rem 1.2rem;
+    border-radius: 20px;
+    color: var(--primary-glow);
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    cursor: pointer;
+    font-weight: 500;
+    text-transform: uppercase;
+    transition: var(--transition-smooth);
+    z-index: 10;
+}
+.btn-explode:hover, .btn-explode.active {
+    background-color: var(--primary-glow);
+    color: var(--bg-darker);
+    box-shadow: 0 0 15px rgba(47, 183, 163, 0.4);
+    border-color: var(--white-warm);
+}
+
+.interactive-3d-footer {
+    padding: 1.2rem;
+    border-top: 1px solid var(--border-warm);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(7, 10, 11, 0.3);
+    z-index: 10;
+}
+.light-control-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    color: var(--gray-stone);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+.light-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--primary-glow);
+    box-shadow: 0 0 8px var(--primary-glow);
+}
+
+/* Estilos de Vista VR 360 */
+.vr-canvas-container {
+    position: relative;
+    flex-grow: 1;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+#vr-panoramic-viewer {
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    background-color: var(--bg-darker);
+}
+#vr-panoramic-viewer:active {
+    cursor: grabbing;
+}
+.vr-controls-overlay {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    z-index: 30;
+}
+.vr-ctrl-row {
+    display: flex;
+    gap: 5px;
+}
+.vr-ctrl-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: rgba(7, 10, 11, 0.85);
+    border: 1px solid var(--border-warm);
+    color: var(--white-warm);
+    cursor: pointer;
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-fast);
+}
+.vr-ctrl-btn:hover {
+    border-color: var(--primary-glow);
+    color: var(--primary-glow);
+    background-color: var(--bg-darker);
+}
+
+/* --- Comparador Antes / Después (Slider) --- */
+.comparison-slider-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 3.5rem;
+}
+.comparison-slider {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    height: 480px;
+    border: 1px solid var(--border-warm);
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.5);
+    user-select: none;
+}
+
+.comparison-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+.img-reality {
+    z-index: 1;
+}
+.img-render {
+    z-index: 2;
+    clip-path: inset(0 0 0 50%); /* Recorte inicial a la mitad */
+}
+
+.comparison-label {
+    position: absolute;
+    top: 20px;
+    background-color: rgba(7, 10, 11, 0.85);
+    border: 1px solid var(--border-warm);
+    padding: 0.4rem 0.8rem;
+    border-radius: var(--border-radius-sm);
+    font-size: 0.72rem;
+    color: var(--white-warm);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    z-index: 10;
+}
+.label-reality {
+    left: 20px;
+    border-left-color: var(--primary-glow);
+}
+.label-render {
+    right: 20px;
+    border-right-color: #2FB7A3;
+}
+
+/* ── Comparador: foto real (lado derecho) ── */
+.comparison-placeholder-reality {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #040e11;
+}
+.slider-photo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+/* ── Plano técnico canvas (lado izquierdo) ── */
+.floor-plan-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: #031E26;
+}
+
+/* El input slider superpuesto de control */
+.slider-bar-input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0; /* Ocultar nativo pero dejar operable */
+    cursor: ew-resize;
+    z-index: 30;
+}
+
+/* Línea Divisoria Flotante */
+.slider-divider-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1.5px;
+    background-color: var(--primary-glow);
+    box-shadow: 0 0 10px var(--primary-glow);
+    z-index: 20;
+    pointer-events: none;
+    transform: translateX(-50%);
+}
+.slider-handler {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--bg-darker);
+    border: 1.5px solid var(--primary-glow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-glow);
+    box-shadow: 0 0 15px rgba(47, 183, 163, 0.4);
+    transition: var(--transition-fast);
+}
+.comparison-slider:hover .slider-handler {
+    background-color: var(--primary-glow);
+    color: var(--bg-darker);
+    box-shadow: 0 0 25px var(--primary-glow);
+}
+
+/* --- Porfolio / Proyectos --- */
+.align-end {
+    align-items: flex-end;
+}
+.section-header-split {
+    margin-bottom: 4rem;
+}
+.portfolio-alert-tag {
+    font-size: 0.72rem;
+    color: var(--primary-glow);
+    border: 1px dashed var(--border-glow);
+    padding: 0.4rem 1rem;
+    border-radius: var(--border-radius-sm);
+    letter-spacing: 0.05em;
+    display: inline-block;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+.portfolio-card {
+    background-color: rgba(7, 10, 11, 0.3);
+    border: 1px solid var(--border-warm);
+    border-radius: var(--border-radius-md);
+    overflow: hidden;
+    transition: var(--transition-smooth);
+}
+.portfolio-card:hover {
+    border-color: var(--primary-glow);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+    transform: translateY(-4px);
+}
+.portfolio-img-container {
+    width: 100%;
+    height: 240px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border-warm);
+    background-color: var(--bg-darker);
+}
+.portfolio-real-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition-smooth);
+}
+.portfolio-card:hover .portfolio-real-img {
+    transform: scale(1.05);
+}
+
+.portfolio-img-placeholder {
+    position: relative;
+    width: 100%;
+    height: 240px;
+    background-color: #040d10;
+    border-bottom: 1px solid var(--border-warm);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+.placeholder-grid-lines {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: var(--grid-blueprint);
+    background-size: 25px 25px;
+    opacity: 0.7;
+}
+.placeholder-tag {
+    font-size: 0.65rem;
+    color: var(--gray-stone);
+    border: 1px solid var(--border-warm);
+    padding: 0.3rem 0.8rem;
+    border-radius: var(--border-radius-sm);
+    z-index: 2;
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+.placeholder-alert {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--primary-glow);
+    letter-spacing: 0.1em;
+    z-index: 2;
+    background-color: rgba(3, 30, 38, 0.8);
+    padding: 0.3rem 0.6rem;
+    border-radius: var(--border-radius-sm);
+}
+
+.portfolio-info {
+    padding: 1.5rem;
+}
+.portfolio-category {
+    font-size: 0.7rem;
+    color: var(--primary-glow);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+.portfolio-card-title {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    font-weight: 400;
+}
+.portfolio-card-desc {
+    font-size: 0.8rem;
+    color: var(--gray-stone);
+    font-weight: 300;
+    line-height: 1.6;
+}
+
+/* --- Mapa de Ubicación Conceptual --- */
+.location-details-box {
+    margin-top: 2.5rem;
+    border-top: 1px solid var(--border-warm);
+    padding-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.location-item {
+    display: flex;
+    font-size: 0.9rem;
+}
+.location-item strong {
+    width: 140px;
+    color: var(--primary-glow);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+}
+.location-item span {
+    color: var(--white-warm);
+    font-weight: 300;
+}
+.location-item .accent-text {
+    color: var(--primary-glow);
+    font-weight: 500;
+}
+
+/* --- Google Maps Real --- */
+.conceptual-map-wrapper {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+/* Tarjeta contenedora del iframe de Google Maps */
+.google-map-card {
+    position: relative;
+    width: 100%;
+    height: 460px;
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border-warm);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+    /* Filtro para integrar Google Maps con el tema oscuro TLAN */
+    filter: invert(92%) hue-rotate(175deg) saturate(0.85) brightness(0.88) contrast(0.92);
+    transition: filter 0.35s ease, box-shadow 0.35s ease;
+}
+.google-map-card:hover {
+    filter: invert(0%) hue-rotate(0deg) saturate(1) brightness(1) contrast(1);
+    box-shadow: 0 25px 55px rgba(0, 0, 0, 0.6), 0 0 0 2px var(--primary-glow);
+}
+.google-map-card:hover .map-overlay-tag {
+    opacity: 0;
+}
+
+.google-map-card iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* Etiqueta flotante con la dirección */
+.map-overlay-tag {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: rgba(7, 10, 11, 0.88);
+    border: 1px solid var(--border-glow);
+    padding: 0.5rem 1.1rem;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    color: var(--white-warm);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+    z-index: 5;
+}
+.map-overlay-dot {
+    width: 7px;
+    height: 7px;
+    background-color: var(--primary-glow);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--primary-glow);
+    flex-shrink: 0;
+    animation: ping-glow 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+.map-overlay-tag strong {
+    font-weight: 600;
+    color: var(--primary-glow);
+}
+
+/* --- FAQ Acordeón --- */
+.faq-accordion-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 3.5rem;
+}
+.faq-item {
+    background-color: rgba(7, 10, 11, 0.25);
+    border: 1px solid var(--border-warm);
+    border-radius: var(--border-radius-sm);
+    overflow: hidden;
+    transition: var(--transition-smooth);
+}
+.faq-item:hover {
+    border-color: var(--border-glow);
+}
+.faq-trigger {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 1.5rem 2rem;
+    text-align: left;
+    color: var(--white-warm);
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    font-weight: 400;
+}
+.faq-icon {
+    position: relative;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+.faq-icon::before, .faq-icon::after {
+    content: '';
+    position: absolute;
+    background-color: var(--primary-glow);
+    transition: var(--transition-smooth);
+}
+/* Cruz del FAQ */
+.faq-icon::before {
+    top: 7px;
+    left: 0;
+    width: 16px;
+    height: 2px;
+}
+.faq-icon::after {
+    top: 0;
+    left: 7px;
+    width: 2px;
+    height: 16px;
+}
+.faq-item.active .faq-icon::after {
+    transform: rotate(90deg);
+    opacity: 0;
+}
+.faq-item.active .faq-icon::before {
+    transform: rotate(180deg);
+}
+
+.faq-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0, 1, 0, 1); /* Transición limpia */
+}
+.faq-item.active .faq-content {
+    max-height: 400px;
+    transition: max-height 0.6s cubic-bezier(1, 0, 1, 0);
+}
+.faq-content-inner {
+    padding: 0 2rem 2.0rem 2rem;
+}
+.faq-content-inner p {
+    font-size: 0.88rem;
+    color: var(--gray-stone);
+    font-weight: 300;
+    line-height: 1.7;
+}
+
+/* --- Formulario de Contacto y Datos --- */
+.gap-4 {
+    gap: 4rem;
+}
+.contact-info-block {
+    display: flex;
+    flex-direction: column;
+}
+.contact-data-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin: 2.5rem 0;
+}
+.contact-data-item {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    text-decoration: none;
+    transition: var(--transition-fast);
+}
+.contact-data-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--border-radius-sm);
+    background-color: rgba(5, 45, 55, 0.2);
+    border: 1px solid var(--border-warm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-glow);
+    flex-shrink: 0;
+    transition: var(--transition-fast);
+}
+.contact-data-item:hover .contact-data-icon {
+    border-color: var(--primary-glow);
+    background-color: var(--primary);
+    box-shadow: 0 0 10px var(--border-glow);
+}
+.contact-data-label {
+    display: block;
+    font-size: 0.65rem;
+    color: var(--gray-stone);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.1rem;
+}
+.contact-data-value {
+    font-size: 0.95rem;
+    color: var(--white-warm);
+    font-weight: 300;
+}
+
+.contact-buttons-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: auto;
+}
+
+/* Tarjeta del Formulario Conversacional */
+.contact-form-card {
+    background-color: var(--bg-darker);
+    border: 1px solid var(--border-warm);
+    border-radius: var(--border-radius-lg);
+    padding: 3rem;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.4);
+}
+.form-header {
+    margin-bottom: 2rem;
+}
+.form-title {
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+}
+.form-subtitle {
+    font-size: 0.8rem;
+    color: var(--gray-stone);
+    font-weight: 300;
+}
+
+.conversational-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.form-label {
+    font-size: 0.78rem;
+    color: var(--white-warm);
+    letter-spacing: 0.05em;
+    font-weight: 500;
+}
+.form-input {
+    background-color: rgba(3, 30, 38, 0.4);
+    border: 1px solid var(--border-warm);
+    border-radius: var(--border-radius-sm);
+    padding: 0.9rem 1.2rem;
+    color: var(--white-warm);
+    font-family: var(--font-primary);
+    font-size: 0.9rem;
+    font-weight: 300;
+    transition: var(--transition-fast);
+}
+.form-input::placeholder {
+    color: rgba(138, 153, 156, 0.4);
+}
+.form-input:focus {
+    outline: none;
+    border-color: var(--primary-glow);
+    box-shadow: 0 0 10px rgba(47, 183, 163, 0.1);
+    background-color: rgba(3, 30, 38, 0.6);
+}
+
+.form-textarea {
+    resize: none;
+    height: 110px;
+}
+
+.custom-select-wrapper {
+    position: relative;
+}
+.custom-select {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+}
+.custom-select-wrapper::after {
+    content: '';
+    position: absolute;
+    right: 1.2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid var(--gray-stone);
+    pointer-events: none;
+}
+
+.form-disclaimer {
+    font-size: 0.68rem;
+    color: var(--gray-stone);
+    opacity: 0.8;
+    text-align: center;
+    line-height: 1.5;
+}
+
+/* Mensaje de validación / estado del formulario */
+.form-feedback {
+    font-size: 0.8rem;
+    font-weight: 400;
+    text-align: center;
+    border-radius: var(--border-radius-sm);
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+.form-feedback.show {
+    padding: 0.8rem 1rem;
+    max-height: 120px;
+    opacity: 1;
+}
+.form-feedback.error {
+    background-color: rgba(255, 74, 74, 0.12);
+    border: 1px solid rgba(255, 74, 74, 0.4);
+    color: #ff8a8a;
+}
+.form-feedback.success {
+    background-color: rgba(47, 183, 163, 0.12);
+    border: 1px solid var(--border-glow);
+    color: var(--primary-glow);
+}
+
+/* Resaltado de campos inválidos */
+.form-input.invalid {
+    border-color: rgba(255, 74, 74, 0.6);
+    box-shadow: 0 0 8px rgba(255, 74, 74, 0.15);
+}
+
+/* --- Footer Premium --- */
+.footer {
+    background-color: var(--bg-darker);
+    border-top: 1px solid var(--border-warm);
+    padding: 5rem 0 2rem 0;
+}
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 4rem;
+    margin-bottom: 4rem;
+}
+.footer-brand {
+    max-width: 320px;
+}
+.footer-desc {
+    font-size: 0.85rem;
+    color: var(--gray-stone);
+    font-weight: 300;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+}
+.footer-alert-box {
+    display: inline-block;
+    border: 1px solid var(--border-glow);
+    padding: 0.4rem 0.8rem;
+    border-radius: var(--border-radius-sm);
+    font-size: 0.68rem;
+    font-weight: 500;
+    color: var(--primary-glow);
+    letter-spacing: 0.08em;
+}
+
+.footer-links-grid {
+    display: flex;
+    gap: 4rem;
+}
+.footer-col-title {
+    font-size: 0.72rem;
+    color: var(--white-warm);
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+.footer-links-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+.footer-links-list a {
+    text-decoration: none;
+    color: var(--gray-stone);
+    font-size: 0.82rem;
+    transition: var(--transition-fast);
+    font-weight: 300;
+}
+.footer-links-list a:hover {
+    color: var(--primary-glow);
+    padding-left: 4px;
+}
+
+.footer-address {
+    font-style: normal;
+    font-size: 0.82rem;
+    color: var(--gray-stone);
+    font-weight: 300;
+    line-height: 1.7;
+}
+.footer-contact-small {
+    font-size: 0.82rem;
+    color: var(--primary-glow);
+    font-weight: 400;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(231, 236, 234, 0.05);
+    padding-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.copy-text {
+    font-size: 0.75rem;
+    color: var(--gray-stone);
+    font-weight: 300;
+}
+.footer-legal-links {
+    display: flex;
+    gap: 1.5rem;
+}
+.legal-link {
+    text-decoration: none;
+    color: var(--gray-stone);
+    font-size: 0.75rem;
+    transition: var(--transition-fast);
+    font-weight: 300;
+}
+.legal-link:hover {
+    color: var(--primary-glow);
+}
+
+/* --- Botón Flotante de WhatsApp --- */
+.whatsapp-floating-btn {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: var(--primary-glow);
+    color: var(--bg-darker);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px rgba(47, 183, 163, 0.4);
+    z-index: 999;
+    text-decoration: none;
+    transition: var(--transition-smooth);
+}
+.whatsapp-floating-btn:hover {
+    background-color: var(--white-warm);
+    box-shadow: 0 15px 35px rgba(255, 255, 255, 0.3);
+    transform: scale(1.1) translateY(-3px);
+}
+.floating-badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    background-color: #ff4a4a;
+    color: #ffffff;
+    font-size: 0.65rem;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--primary-glow);
+    animation: bounce 2s infinite;
+}
+
+/* --- Animaciones Keyframes --- */
+@keyframes float-1 {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-8px) scale(1.02); }
+}
+@keyframes float-2 {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-10px) rotate(1deg); }
+}
+@keyframes float-3 {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+@keyframes pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+@keyframes ping-glow {
+    0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.8; }
+    100% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; }
+}
+@keyframes bounce {
+    0%, 100%, 20%, 50%, 80% { transform: translateY(0); }
+    40% { transform: translateY(-5px); }
+    60% { transform: translateY(-3px); }
+}
+
+/* --- Media Queries Responsive (Mobile-First / Adaptación) --- */
+
+/* Pantallas Medianas (Tablets) */
+@media (max-width: 1024px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        text-align: center;
+    }
+    .hero-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .hero-ctas {
+        justify-content: center;
+    }
+    .hero-render-card {
+        max-width: 380px;
+    }
+    
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .feature-card {
+        border-bottom: 1px solid var(--border-warm);
+    }
+    .feature-card:nth-child(2) {
+        border-right: none;
+    }
+    .feature-card:nth-child(3), .feature-card:nth-child(4) {
+        border-bottom: none;
+    }
+    
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .timeline-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+    }
+    .timeline-progress {
+        display: none;
+    }
+    
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .grid-2 {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+    .section-header-sticky {
+        position: static;
+    }
+    
+    .footer-top {
+        flex-direction: column;
+        gap: 3rem;
+    }
+    
+    /* Comparador e interactivo */
+    .comparison-slider {
+        height: 380px;
+    }
+    .vector-room {
+        width: 90%;
+        height: 90%;
+    }
+}
+
+/* Pantallas Pequeñas (Móviles) */
+@media (max-width: 767px) {
+    .hide-mobile {
+        display: none !important;
+    }
+    
+    .nav-toggle {
+        display: flex;
+    }
+    
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        height: 100vh;
+        background-color: var(--bg-darker);
+        border-left: 1px solid var(--border-warm);
+        padding: 6rem 3rem;
+        z-index: 1050;
+        transition: var(--transition-smooth);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+    }
+    .nav-menu.open {
+        right: 0;
+    }
+    
+    .nav-list {
+        flex-direction: column;
+        gap: 2.5rem;
+    }
+    .nav-link {
+        font-size: 1.25rem;
+    }
+    
+    .hero-title {
+        font-size: 2.3rem;
+    }
+    
+    .hero-render-card {
+        max-width: 320px;
+    }
+    .hero-render-badge {
+        font-size: 0.65rem;
+        padding: 0.45rem 1rem;
+    }
+    
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+    .feature-card {
+        border-right: none;
+        border-bottom: 1px solid var(--border-warm);
+        padding: 2.5rem 1.5rem;
+    }
+    .feature-card:last-child {
+        border-bottom: none;
+    }
+    
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .timeline-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .conceptual-module {
+        padding: 1.5rem;
+    }
+    .conceptual-box {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    .concept-line {
+        display: none;
+    }
+    
+    .immersive-interactive-3d,
+    .immersive-interactive-3d.vr-only {
+        height: 420px;
+    }
+    
+    /* Comparador */
+    .comparison-slider {
+        height: 300px;
+    }
+    
+    .contact-form-card {
+        padding: 2rem;
+    }
+    
+    .footer-links-grid {
+        flex-direction: column;
+        gap: 2.5rem;
+    }
+    
+    .footer-bottom {
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: center;
+    }
+}
+
+/* --- Accesibilidad: Respeto a "Reducir movimiento" --- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+    /* Anular micro-desplazamientos en hover que provocan movimiento */
+    .btn:hover,
+    .service-card-premium:hover,
+    .portfolio-card:hover,
+    .problem-item:hover,
+    .floating-tag:hover,
+    .whatsapp-floating-btn:hover {
+        transform: none !important;
+    }
+    /* Detener animaciones decorativas en bucle */
+    .floating-tag,
+    .map-pin-glow,
+    .floating-badge,
+    .animate-pulse {
+        animation: none !important;
+    }
+}
+
+/* --- Barra de progreso de lectura/scroll --- */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary-glow), var(--white-warm));
+    z-index: 1200;
+    transition: width 0.1s linear;
+    box-shadow: 0 0 10px rgba(47, 183, 163, 0.6);
+}
+@media (prefers-reduced-motion: reduce) {
+    .scroll-progress {
+        transition: none;
+    }
+}
